@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun My Sweetie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div id="hbd-rain-layer" aria-hidden="true"></div>
+
+  <div class="bday-decor-layer" aria-hidden="true">
+    <span class="decor-item d-balloon-1">🎈</span>
+    <span class="decor-item d-cake-1">🎂</span>
+    <span class="decor-item d-num-20-top">20</span>
+    <span class="decor-item d-balloon-2">🎈</span>
+    <span class="decor-item d-cake-2">🎂</span>
+    <span class="decor-item d-num-20-side">20</span>
+  </div>
+
+  <main class="container">
+    <header class="top-header">
+      <div class="meta-row">
+        <span class="tagline">🎈 🎂 Selamat ulang tahun my sweetie • 20 🎂 🎈</span>
+        <div class="right-meta">
+          <button type="button" id="music-toggle-btn" class="music-btn">♪ Putar Lagu</button>
+          <span id="live-clock" class="clock-badge"></span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Selamat Ulang Tahun Sayangggg <span class="badge-20">20 🎂</span></h1>
+
+      <div id="instruction-box" class="instruction-box">
+        <span id="step-badge" class="step-badge">Kejutan 1 dari 6</span>
+        <p id="instruction-text">Coba bentuk tangan 🫶 di depan kamera kayak gini ya sayangggg</p>
+      </div>
+    </header>
+
+    <section class="camera-box">
+      <video id="webcam" autoplay playsinline></video>
+      <canvas id="output_canvas"></canvas>
+      <div class="corner-frame"></div>
+
+      <div id="surprise-card" class="hidden">
+        <div class="polaroid-card">
+          <div class="tape-strip">🎈 20 🎂</div>
+
+          <div id="single-media-wrap" class="photo-frame">
+            <img id="display-photo" src="foto1.jpeg" alt="Foto aaakkkk">
+            <video id="display-video" class="hidden" playsinline controls></video>
+            <span id="photo-timestamp" class="timestamp-tag"></span>
+          </div>
+
+          <div id="photo-counter" class="photo-counter hidden">🎈 20 🎂</div>
+          <h2 id="card-title">Selamat Ulang Tahun My Sweetie!</h2>
+          <p id="card-message">Takkk terasaaa yahhh aaakkkk, tahun inii sudah menginjak dua puluh tahunn. Maaciii yahhh sayangggg sudahh tumbuh jadii pribadii sebaik inii dan selaluuu bikin hari-hari adeeee terasaa hangattt. Tetapp jadii aaakkkk yg adeeee kenall yahhh sayangggg. Semogaa dengan bertambah usianya, aaakkkk dibanyakin rezekinya, dipermudahkan segala urusannya, dan doaa terbaik adeeee selalu menyertai aaakkkk sayangggg.</p>
+          <p id="next-hint" class="next-hint"></p>
+
+          <div class="card-actions">
+            <button type="button" id="download-btn" class="hidden">Simpan Foto Aaakkkk</button>
+            <button type="button" id="continue-btn">Kita next yahhh</button>
+            <button type="button" id="restart-btn" class="hidden">Ulang dari Awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
